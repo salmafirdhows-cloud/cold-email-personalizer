@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cold Email Personalizer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="Cold email personalizer">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Job seeker workflow</p>
+            <h1>Cold Email Personalizer</h1>
+          </div>
+          <div class="status" id="status">Ready</div>
+        </header>
+
+        <form class="panels" id="personalizer-form">
+          <section class="panel input-panel" aria-label="Inputs">
+            <label>
+              Your LinkedIn or resume paste
+              <textarea
+                id="seeker_profile"
+                name="seeker_profile"
+                placeholder="Paste your headline, about section, experience, skills, projects, or resume highlights..."
+                required
+              ></textarea>
+            </label>
+
+            <label>
+              Target job or recruiter context
+              <textarea
+                id="job_role"
+                name="job_role"
+                class="short"
+                placeholder="Paste the job description, role title, company context, recruiter note, or must-have skills..."
+                required
+              ></textarea>
+            </label>
+
+            <div class="field-grid">
+              <label>
+                Recruiter
+                <input id="recruiter_name" name="recruiter_name" placeholder="Maya" />
+              </label>
+              <label>
+                Company
+                <input id="company_name" name="company_name" placeholder="Acme AI" />
+              </label>
+            </div>
+
+            <div class="field-grid">
+              <label>
+                Tone
+                <select id="tone" name="tone">
+                  <option value="warm">Warm</option>
+                  <option value="direct">Direct</option>
+                  <option value="executive">Executive</option>
+                  <option value="casual">Casual</option>
+                </select>
+              </label>
+              <label>
+                CTA
+                <input id="call_to_action" name="call_to_action" value="a quick chat about the role" />
+              </label>
+            </div>
+
+            <button type="submit" id="generate-button">
+              <span>Generate email</span>
+            </button>
+          </section>
+
+          <section class="panel output-panel" aria-label="Generated email">
+            <div class="output-header">
+              <div>
+                <p class="eyebrow">Draft</p>
+                <h2 id="subject">Paste your profile to start</h2>
+              </div>
+              <button class="ghost" type="button" id="copy-button">Copy</button>
+            </div>
+
+            <pre id="email-output">Your recruiter outreach email will appear here.</pre>
+
+            <div class="notes">
+              <p class="notes-title">Personalization notes</p>
+              <ul id="notes-list">
+                <li>Specific profile-to-role reasoning will appear after generation.</li>
+              </ul>
+            </div>
+          </section>
+        </form>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
